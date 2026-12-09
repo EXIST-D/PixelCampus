@@ -1,4 +1,5 @@
 import type Phaser from 'phaser';
+import { G } from '@/core/paths';
 import { hueOf, type Profile } from '@/shared/profile';
 import { StudentCard } from './StudentCard';
 import { ABOUT, copyrightLine } from '@/shared/about';
@@ -36,7 +37,7 @@ export class ProfilePanel {
     this.chip.addEventListener('click', () => this.toggle());
 
     this.card = new StudentCard(textures);
-    const wrap = el('div', 'card-wrap');
+    const wrap = el('div', 'card-wrap profile-card-wrap');
     const btns = el('div', 'create-btns');
     const edit = el('button', 'btn', '修改资料'); edit.type = 'button';
     edit.addEventListener('click', () => { this.close(); this.onEdit(); });
@@ -55,7 +56,22 @@ export class ProfilePanel {
     const about = el('button', 'about-link', '关于 / 许可'); about.type = 'button';
     about.addEventListener('click', () => { this.close(); this.onAbout(); });
     credit.append(el('span', 'card-credit-t', `${copyrightLine()} · 保留所有权利`), gh, about);
-    wrap.append(this.card.el, btns, credit);
+    const campus = el('a', 'profile-campus-link');
+    campus.href = 'https://twin.suyu.ink/model-v2/?echo=1&panel=mine';
+    campus.target = '_blank';
+    campus.rel = 'noopener noreferrer';
+    // Phaser 会捕获 Enter，聚焦链接时保留浏览器原生跳转。
+    campus.addEventListener('keydown', (e) => { if (e.key === 'Enter') e.stopPropagation(); });
+    const preview = el('img');
+    preview.src = `${G}/minimap.webp`;
+    preview.loading = 'lazy';
+    preview.alt = '';
+    const label = el('span', 'profile-campus-label', '校园 3D 模型');
+    label.append(el('span', 'profile-campus-hint', '在新标签页打开 ↗'));
+    campus.append(preview, label);
+    const row = el('div', 'profile-card-row');
+    row.append(this.card.el, campus);
+    wrap.append(row, btns, credit);
     this.modal.append(wrap);
     this.modal.addEventListener('mousedown', (e) => { if (e.target === this.modal) this.close(); });
     window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && this.isOpen) this.close(); });
