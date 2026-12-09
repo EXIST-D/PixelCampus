@@ -11,7 +11,7 @@ vi.mock('@/ui/sprites', async (importOriginal) => ({
   drawPortrait: vi.fn(),
 }));
 
-it('只在打开自己的学生证后显示校园模型外链', () => {
+it('只在自己的学生证操作区显示校园模型按钮', () => {
   document.body.innerHTML = '<div id="hud"></div>';
   const textures = {} as Phaser.Textures.TextureManager;
   const profile: Profile = {
@@ -26,13 +26,13 @@ it('只在打开自己的学生证后显示校园模型外链', () => {
   expect(visibleLink()).toBeNull();
   document.querySelector<HTMLElement>('#profile-chip')!.click();
   const link = visibleLink();
-  expect(link).not.toBeNull();
-  expect(link?.textContent).toContain('校园 3D 模型');
+  expect(link?.matches('.create-btns > .btn')).toBe(true);
+  expect(link?.textContent).toBe('校园 3D 模型');
   expect(link?.href).toBe('https://twin.suyu.ink/model-v2/?echo=1&panel=mine');
   expect(link?.target).toBe('_blank');
   expect(link?.relList.contains('noopener')).toBe(true);
   expect(link?.relList.contains('noreferrer')).toBe(true);
-  expect(link?.querySelector('img')?.getAttribute('src')).toBe('assets/generated/minimap.webp');
+  expect(link?.closest('.screen')?.querySelector('img')).toBeNull();
 
   // Phaser 会在窗口层捕获 Enter。聚焦链接时应保留浏览器的原生激活。
   const captureEnter = (event: KeyboardEvent) => { if (event.key === 'Enter') event.preventDefault(); };

@@ -1,5 +1,4 @@
 import type Phaser from 'phaser';
-import { G } from '@/core/paths';
 import { hueOf, type Profile } from '@/shared/profile';
 import { StudentCard } from './StudentCard';
 import { ABOUT, copyrightLine } from '@/shared/about';
@@ -47,31 +46,23 @@ export class ProfilePanel {
     this.achBtn.addEventListener('click', () => { this.close(); this.onAch(); });
     const title = el('button', 'btn', '称号'); title.type = 'button';
     title.addEventListener('click', () => { this.close(); this.onTitle(); });
+    const campus = el('a', 'btn', '校园 3D 模型');
+    campus.href = 'https://twin.suyu.ink/model-v2/?echo=1&panel=mine';
+    campus.target = '_blank';
+    campus.rel = 'noopener noreferrer';
+    campus.title = '在新标签页打开校园 3D 模型';
+    // Phaser 会捕获 Enter，聚焦链接时保留浏览器原生跳转。
+    campus.addEventListener('keydown', (e) => { if (e.key === 'Enter') e.stopPropagation(); });
     const close = el('button', 'btn primary', '关闭'); close.type = 'button';
     close.addEventListener('click', () => this.close());
-    btns.append(edit, backup, this.achBtn, title, close);
+    btns.append(edit, backup, this.achBtn, title, campus, close);
     // 学生证底部：作者署名 + GitHub 主页 + 关于
     const credit = el('div', 'card-credit');
     const gh = el('a', 'about-link', `GitHub · ${ABOUT.author}`); gh.href = ABOUT.github; gh.target = '_blank'; gh.rel = 'noopener noreferrer';
     const about = el('button', 'about-link', '关于 / 许可'); about.type = 'button';
     about.addEventListener('click', () => { this.close(); this.onAbout(); });
     credit.append(el('span', 'card-credit-t', `${copyrightLine()} · 保留所有权利`), gh, about);
-    const campus = el('a', 'profile-campus-link');
-    campus.href = 'https://twin.suyu.ink/model-v2/?echo=1&panel=mine';
-    campus.target = '_blank';
-    campus.rel = 'noopener noreferrer';
-    // Phaser 会捕获 Enter，聚焦链接时保留浏览器原生跳转。
-    campus.addEventListener('keydown', (e) => { if (e.key === 'Enter') e.stopPropagation(); });
-    const preview = el('img');
-    preview.src = `${G}/minimap.webp`;
-    preview.loading = 'lazy';
-    preview.alt = '';
-    const label = el('span', 'profile-campus-label', '校园 3D 模型');
-    label.append(el('span', 'profile-campus-hint', '在新标签页打开 ↗'));
-    campus.append(preview, label);
-    const row = el('div', 'profile-card-row');
-    row.append(this.card.el, campus);
-    wrap.append(row, btns, credit);
+    wrap.append(this.card.el, btns, credit);
     this.modal.append(wrap);
     this.modal.addEventListener('mousedown', (e) => { if (e.target === this.modal) this.close(); });
     window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && this.isOpen) this.close(); });
