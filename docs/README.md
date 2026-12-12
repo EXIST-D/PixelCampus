@@ -95,7 +95,7 @@ docs/
 | [feature/20261117-domain-migration/](feature/20261117-domain-migration/spec.md) | 老域名 → 备案新域名 huepixel.top 的玩家一键搬家（一次性搬家券；已确认，已上线） |
 | [feature/20261117-wild-ai/](feature/20261117-wild-ai/spec.md) | 野生 / 校园猫对战 AI：按克制与血量选招、难度分档、纯共享规则不改协议（Issue #11，开发中） |
 | [feature/20261123-pvp-notes-cat-readopt/](feature/20261123-pvp-notes-cat-readopt/spec.md) | 对战邀请提示与状态检查 + 猫咪送回校园后一键接回宿舍（已部署） |
-| [校园 3D 模型入口需求](feature/20261209-campus-model-link/spec.md) · [实施计划](feature/20261209-campus-model-link/plan.md) | 个人学生证旁的校园模型入口（已完成，未部署） |
+| [校园 3D 模型入口需求](feature/20261209-campus-model-link/spec.md) · [实施计划](feature/20261209-campus-model-link/plan.md) | 个人学生证的校园模型入口（已部署） |
 - 每个新功能复制成 `docs/feature/<YYYYMMDD-功能名>/spec.md` + `plan.md`；**先 spec、主人确认，再 plan、主人确认，再写代码**。
 - 2026-11-10 起 spec 和 plan **都进公开仓库**：不要写服务器地址、口令、玩家数据（运维细节写到私有文档）。
 
